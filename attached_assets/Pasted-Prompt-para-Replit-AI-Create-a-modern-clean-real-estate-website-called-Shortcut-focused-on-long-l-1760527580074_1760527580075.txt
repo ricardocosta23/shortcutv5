@@ -1,0 +1,67 @@
+Prompt para Replit AI:
+
+Create a modern, clean real-estate website called Shortcut focused on long‑let properties in Malta. Requirements:
+
+Language: English (UI text and templates).
+
+Hosting target: Replit (Replit Core). Provide a React single‑file preview and a minimal Node/Express backend API that can run on Replit.
+
+Daily import: allow upload of an Excel/CSV file (user will upload one file daily) containing up to 20 properties. The frontend should parse the file and POST parsed entries to the backend /api/upload endpoint. Accept Excel (.xlsx/.xls) or CSV.
+
+Property card (list view): Example title format "3-br in Sliema". Show: type (e.g., 3-br apartment), price, date of availability, city, thumbnail image (default per city if image absent). Show only features marked "yes" in the uploaded data. Each card must include:
+
+Check owner button — when clicked: reveal owner's name and phone number, and increment a server-side counter (log). Also store access log per user.
+
+WhatsApp icon — when clicked: open https://api.whatsapp.com/send/?phone=356{ownerPhone} in a new tab and increment a WhatsApp-click counter.
+
+Clicking the card opens the property detail page (route /property/:id) showing all available fields.
+
+Admin panel (/admin):
+
+Create users with username + password and role (admin/editor).
+
+Login to access admin panel.
+
+Access logs table listing: username, timestamp, action (login, check_owner, whatsapp_click), property_id.
+
+Exportable table with a concatenated column for easy copy: e.g., Property Details 1-br Apartment for rent in St Julians Available from: 15/10/25 Price: €3'700 per month Check property: <property_link>. Allow copy-to-clipboard for each row.
+
+Filter uploads by upload date.
+
+Variable to set auto-delete after N days for properties.
+
+Behavior details:
+
+Only show features present and marked "yes".
+
+Limit daily upload to the first 20 properties from the file.
+
+Each card uses a default city image if no photo is provided. Provide a small mapping for city => default image URL (Sliema, St Julians, Valletta, Balzan, Mellieha, etc.).
+
+Dark and Light theme toggle; persist user preference.
+
+Analytics & logs:
+
+Track per-user counts for Check owner and WhatsApp clicks and total accesses.
+
+Store logs in a simple database (Replit DB or SQLite). Provide schema in the README.
+
+Security:
+
+Hash passwords (bcrypt) and protect admin endpoints.
+
+Rate limit Check owner and WhatsApp clicks per user to prevent abuse (configurable).
+
+UI/UX:
+
+Clean, modern, mobile-first responsive design. Use Tailwind CSS.
+
+Provide accessible markup (buttons, labels, alt text) and localization-ready strings.
+
+Deliverables from the AI scaffolder:
+
+A working React frontend with routing and example components.
+
+A minimal Express backend implementing auth, /api/upload, /api/properties, /api/logs, and /api/admin/users.
+
+README with instructions to run on Replit and manage daily upload and auto-delete variable.

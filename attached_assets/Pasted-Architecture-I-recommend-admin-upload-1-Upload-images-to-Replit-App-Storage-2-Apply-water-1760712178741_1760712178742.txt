@@ -1,0 +1,59 @@
+Architecture I recommend:
+
+admin/upload → 
+  1. Upload images to Replit App Storage
+  2. Apply watermark/filters server-side
+  3. Store processed image URL in property record
+  4. Auto-delete images when property is deleted (after 20 days)
+  5. On the excel sheet. I will share the google drive folder where the images will be stored for each property. Can you download from there and do the work automatically?
+Image Processing Setup (For Watermarks & Filters)
+Server-Side Processing with Sharp Library:
+
+Add Sharp for image processing: npm install sharp
+Create a global settings panel in admin for:
+Watermark image upload
+Color adjustments (brightness, contrast, saturation)
+Filter presets (vintage, black & white, etc.)
+Apply these settings to ALL uploaded images automatically
+Example Implementation:
+
+Admin uploads watermark once in settings
+Admin sets brightness/contrast/color preferences once
+Every property upload applies these settings automatically
+No need to edit each property individually
+Alternative: Third-Party Service (If you need advanced features)
+Cloudinary (not available as Replit integration, but you can use their API):
+
+Automatic watermarking
+On-the-fly image transformations
+CDN delivery
+Free tier: 25GB storage, 25GB bandwidth/month
+Cost: ~$89/month for paid plan
+🎨 Recommended Implementation Plan
+Phase 1: Admin Settings Panel
+
+Create /admin/settings page with:
+Watermark image uploader
+Color adjustment sliders (brightness: -100 to +100, contrast, saturation)
+Save settings to database
+Phase 2: Image Upload Flow
+
+In property upload page, accept multiple images
+Process each image server-side:
+- Resize to standard dimensions (1200x800)
+- Apply watermark from settings
+- Apply color adjustments from settings
+- Upload to Replit App Storage
+- Store URL in property.imageUrl
+Phase 3: Auto-Delete
+
+Your existing auto-delete (20 days) already deletes properties
+Add image cleanup: delete from App Storage when property deleted
+🚀 Next Steps
+To use Replit App Storage, I can help you:
+
+Set up App Storage buckets
+Create upload endpoints with image processing
+Build admin settings panel for watermark & filters
+Implement automatic image deletion
+
